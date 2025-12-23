@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For You</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #0f172a, #020617);
+      color: #f8fafc;
+      font-family: Georgia, serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.06);
+      max-width: 560px;
+      padding: 36px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+    }
+
+    h1 {
+      font-weight: normal;
+      margin-bottom: 20px;
+      font-size: 26px;
+    }
+
+    p {
+      line-height: 1.75;
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 12px 28px;
+      margin: 8px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+
+    .yes {
+      background: #22c55e;
+      color: #022c22;
+    }
+
+    .no {
+      background: #ef4444;
+      color: #fff;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card" id="content">
+    <h1>For You</h1>
+
+    <p>
+      Even though our path became a little rocky and things didn’t go the way we expected,
+      there’s something I’ve always known — I never stopped caring about you.
+      <br><br>
+      This isn’t about going back to where we argued or hurt each other.
+      It’s about remembering where everything began —
+      when being with each other felt natural, safe, and real.
+      <br><br>
+      This new year feels like a quiet reset.
+      Not erasing the past, but growing from it.
+      <br><br>
+      I’m choosing to be more grounded, more consistent,
+      and more focused on action than words.
+      Not perfect — just better than before, and still learning.
+      <br><br>
+      I know time changes people.
+      But some connections don’t disappear — they simply wait.
+      <br><br>
+      If starting fresh ever feels right to you,
+      I’d like us to try again — slowly, honestly, without pressure.
+      To face things together and build something steady,
+      one step at a time.
+      <br><br>
+      And if nothing else,
+      I want you to know this comes from clarity, not desperation.
+      <br><br>
+      So here’s something simple, with a smile —
+      <br><br>
+      <strong>Would you like to go on a date with me this new year?</strong><br>
+      <strong>And… would you be my Valentine?</strong>
+      <br><br>
+      No expectations. Just an open heart.
+    </p>
+
+    <div class="buttons">
+      <button class="yes" onclick="accept()">Yes 💚</button>
+      <button class="no" onclick="decline()">No 🤍</button>
+    </div>
+  </div>
+
+  <script>
+    const FORM_ENDPOINT = "PASTE_YOUR_FORMSPREE_LINK_HERE";
+
+    function sendResponse(answer) {
+      fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          response: answer,
+          time: new Date().toLocaleString()
+        })
+      }).then(() => {
+        document.getElementById("content").innerHTML =
+          answer === "Yes"
+          ? "<h1>💚</h1><p>Thank you for choosing this moment.<br><br>I’m really looking forward to what we can create, step by step.</p>"
+          : "<h1>🤍</h1><p>Thank you for being honest.<br><br>I respect your feelings and wish you nothing but peace.</p>";
+      });
+    }
+
+    function accept() { sendResponse("Yes"); }
+    function decline() { sendResponse("No"); }
+  </script>
+
+</body>
+</html>
